@@ -1,60 +1,55 @@
-# UMaT-Stuff: Consolidated Software & Academic Repository
+# UMaT-Stuff
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python 3](https://img.shields.io/badge/Python-3.9+-green.svg)](https://www.python.org/)
-[![Flutter](https://img.shields.io/badge/Flutter-3.0+-blue.svg)](https://flutter.dev/)
-[![PHP](https://img.shields.io/badge/PHP-8.0+-purple.svg)](https://www.php.net/)
-[![Code of Conduct](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](CODE_OF_CONDUCT.md)
+Coursework from the University of Mines and Technology (UMaT): programming exercises, small apps, simulation models, system design and lab reports, kept in one place.
 
-Welcome to **UMaT-Stuff**, the unified collective repository housing software engineering projects, mobile apps, cryptography benchmarks, simulation models, full-stack applications, and interactive web tools from University of Mines and Technology (UMaT) coursework.
+Open [`index.html`](index.html) in a browser for a page that links to each project.
 
----
+## What is in here
 
-## 📁 Consolidated Projects Index (9 Subprojects)
+| Folder | Course area | What it contains |
+|---|---|---|
+| [`Maths-with-python`](Maths-with-python/) | Programming basics | Short scripts (primes, Fibonacci, factorial, Armstrong numbers, tables) plus `math_suite.py`, which collects them as tested functions |
+| [`OOP-Quiz`](OOP-Quiz/) | Object-oriented programming | Wild Farm simulator: animal classes that eat different foods, with inheritance and abstract base classes |
+| [`cryptograph-biometrics`](cryptograph-biometrics/) | Information security | Tkinter app with DES (CBC) and RSA written from scratch, a face or fingerprint check before decryption, and speed benchmarks |
+| [`crud_app`](crud_app/) | Web programming | PHP and MySQL user manager: register, sign in, edit and delete users |
+| [`Web-Programming-Quiz`](Web-Programming-Quiz/) | Web programming | HTML and CSS layout exercise with screenshots of each step |
+| [`Mobile-App`](Mobile-App/) | Mobile development | Flutter calculator (three Dart files) |
+| [`simulation-projects-anylogic`](simulation-projects-anylogic/) | Simulation and modelling | AnyLogic models: bank tellers, epidemic, smart factory, and Tebrebie junction traffic (before and after, with report and slides) |
+| [`inventory-system`](inventory-system/) | Systems analysis | Inventory system design: ER, use case, context and flow diagrams, slides |
+| [`level-300`](level-300/) | Level 300 | Reports and submissions: AI and ML notebooks, information security labs, ARP spoofing lab, IoT Wi-Fi assignment, Active Directory compromise project, simulation coursework |
 
-| Project Directory | Category | Tech Stack | Overview |
-| :--- | :--- | :--- | :--- |
-| 🔐 [`cryptograph-biometrics`](cryptograph-biometrics/) | Cryptography & Biometrics | Python 3, Miller-Rabin | Pure Python RSA, DES, Miller-Rabin primality testing, and fingerprint biometric matching benchmarks. |
-| 📱 [`Mobile-App`](Mobile-App/) | Mobile App Development | Flutter, Dart | Cross-platform mobile calculator app built with Flutter. |
-| ⚙️ [`simulation-projects-anylogic`](simulation-projects-anylogic/) | Simulation & Modeling | AnyLogic | Bank branch teller queues, epidemic propagation, smart factory, and junction traffic simulation models. |
-| 📦 [`inventory-system`](inventory-system/) | System Architecture | System Design, ERD, UML | Comprehensive inventory system design specifications, ER diagrams, process flowcharts, and presentation decks. |
-| 🎓 [`level-300`](level-300/) | Level 300 Coursework | Coursework | Academic assignments for Simulation and Modeling (Sim and Mod). |
-| 🐾 [`OOP-Quiz`](OOP-Quiz/) | Object-Oriented Programming | Python 3, Unittest | Wild Farm simulator featuring polymorphism, abstract base classes, inheritance, and automated unit tests. |
-| 🧮 [`Maths-with-python`](Maths-with-python/) | Mathematics & Algorithms | Python 3, Type Hints | Mathematics suite containing Fibonacci generators, prime testing, Armstrong numbers, and matrix algorithms. |
-| ⚡ [`crud_app`](crud_app/) | Full-Stack Web | PHP, MySQL, Glassmorphic CSS | Modernized user management web portal with secure password hashing, prepared statements, and responsive UI. |
-| 🌐 [`Web-Programming-Quiz`](Web-Programming-Quiz/) | Web Development | HTML5, CSS3, JavaScript | Interactive web programming quiz application and responsive layout showcase. |
+## Run the code
 
----
+Requirements: Python 3.9 or newer for the Python folders.
 
-## 🚀 Quick Start & Usage
+Maths and OOP (no packages needed):
 
-### 1. Launch Main Web Portal
-Open [`index.html`](index.html) in any modern web browser to access the central dashboard portal.
+```bash
+cd Maths-with-python && python -m unittest test_math_suite.py   # 8 tests
+cd OOP-Quiz && python main.py && python -m unittest test.py       # 3 tests
+```
 
-### 2. Run Cryptography & RSA Verification
+Cryptography and biometrics app:
+
 ```bash
 cd cryptograph-biometrics
-python rsa.py
+pip install opencv-python numpy Pillow matplotlib
+python app.py        # GUI
+python rsa.py        # RSA demo in the terminal
 ```
 
-### 3. Run Python OOP Farm Quiz
-```bash
-cd OOP-Quiz
-python main.py
-python -m unittest test.py
-```
+PHP CRUD app (needs PHP and MySQL, for example XAMPP):
 
-### 4. Run Python Mathematics Suite
-```bash
-cd Maths-with-python
-python -m unittest test_math_suite.py
-```
+1. Import `crud_app/schema.sql`. It creates the `crud_db` database and the `users` table.
+2. Set the MySQL user and password in `crud_app/config.php`.
+3. Serve the folder, for example `php -S localhost:8000 -t crud_app`, and open `http://localhost:8000`.
 
----
+Passwords are stored with `password_hash` and queries use prepared statements.
 
-## 🛡️ Governance & Guidelines
+Flutter calculator: run `flutter create calculator`, copy the three files from `Mobile-App/calculator_app/` into its `lib/` folder, then `flutter run`.
 
-- **[Code of Conduct](CODE_OF_CONDUCT.md)**: Community standards and enforcement.
-- **[Contributing Guide](CONTRIBUTING.md)**: Guidelines for opening issues and pull requests.
-- **[Security Policy](SECURITY.md)**: Vulnerability reporting procedures.
-- **[License](LICENSE)**: Open source under the MIT License.
+AnyLogic models: open the `.alp` files in AnyLogic (the free Personal Learning Edition is enough).
+
+## Licence
+
+MIT for the code. See [LICENSE](LICENSE). Reports and coursework documents are the author's own submissions.
