@@ -48,8 +48,8 @@ Passwords are stored with `password_hash` and queries use prepared statements.
 
 Flutter calculator: run `flutter create calculator`, copy the three files from `Mobile-App/calculator_app/` into its `lib/` folder, then `flutter run`.
 
-AnyLogic models: open the `.alp` files in AnyLogic (the free Personal Learning Edition is enough).
+AnyLogic models: open the `.alp` files in AnyLogic.
 
 ## Licence
 
-MIT for the code. See [LICENSE](LICENSE). Reports and coursework documents are the author's own submissions.
+MIT. See [LICENSE](LICENSE).
